@@ -200,6 +200,7 @@
   }
 
   function render() {
+    document.getElementById('livnote').hidden = state.tab !== 'live';
     renderHead();
     if (state.tab === 'radar') renderRadar(); else renderLive();
     renderKpis();
