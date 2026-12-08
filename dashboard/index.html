@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the radar</a>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">◈</div>
+    <div>
+      <div class="wordmark">TOKEN RADAR</div>
+      <div class="tagline">pre-token launch intelligence</div>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="chip"><span class="chip-k">snapshot</span><span id="meta-date">—</span></span>
+    <span class="chip"><span class="chip-k">source</span><span>DefiLlama</span></span>
+    <span class="chip"><span class="chip-k">model</span><span id="meta-model">radar-2</span></span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">protocols that record no token, ranked by what their launch could be worth</p>
+      <h1>Which pre-token protocol is worth farming next?</h1>
+      <p class="lede">Every protocol on the house watchlist, plus every launch candidate below its floor. Value is peer-implied: the FDV/TVL the market already pays for that category, adjusted for seven-day growth and time run without a token.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel boardpanel">
+      <div class="boardhead">
+        <div class="tabs" role="tablist" aria-label="Radar view">
+          <button class="tab is-on" id="tab-radar" role="tab" aria-selected="true">Launch radar</button>
+          <button class="tab" id="tab-live" role="tab" aria-selected="false">Live tokens</button>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="search-ico" aria-hidden="true">/</span>
+            <input id="q" type="search" placeholder="Search protocol, sector or chain" autocomplete="off" aria-label="Search protocols">
+          </label>
+          <select id="category" aria-label="Filter by category"></select>
+          <select id="chain" aria-label="Filter by chain"></select>
+          <label class="toggle"><input type="checkbox" id="wl"><span>Watchlist only</span></label>
+        </div>
+      </div>
+
+      <div class="tablewrap" id="tablewrap">
+        <table class="board" id="board">
+          <thead>
+            <tr>
+              <th class="c-rank"><button data-sort="rank">#</button></th>
+              <th class="c-proto"><button data-sort="name">Protocol</button></th>
+              <th class="c-num"><button data-sort="tvl">TVL</button></th>
+              <th class="c-num"><button data-sort="change">7d</button></th>
+              <th class="c-num"><button data-sort="age">Age</button></th>
+              <th class="c-num"><button data-sort="peer">Peer ×</button></th>
+              <th class="c-implied"><button data-sort="implied">Implied FDV</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="emptystate" id="empty" hidden>
+          <p>No protocol matches that filter.</p>
+          <button id="reset" class="ghost">Clear filters</button>
+        </div>
+      </div>
+      <div class="boardfoot">
+        <span id="count"></span>
+        <span class="footnote">Click a row for the model's inputs and its farm plan.</span>
+      </div>
+    </div>
+
+    <aside class="panel sidepanel" id="sidepanel">
+      <h2>The value model</h2>
+      <p class="formula"><span>implied FDV</span> = TVL <i>×</i> peer <i>×</i> growth <i>×</i> maturity</p>
+      <p class="side-copy">Peer is the median FDV/TVL of the snapshot's own live-token protocols in the same category, shrunk toward the all-market median so a thin category cannot set an extreme. Growth is the protocol's 7-day TVL change, weighted at 35%. Maturity rewards time run without a token.</p>
+      <div class="peerhead"><span>Category peers</span><span class="mini">n · median</span></div>
+      <table class="peers" id="peers"></table>
+      <div class="sideblock">
+        <div class="peerhead"><span>Universe funnel</span><span class="mini">protocols</span></div>
+        <ul class="funnel" id="funnel"></ul>
+      </div>
+      <div class="legend">
+        <div><span class="dot dot-wl"></span> House watchlist (TVL above the $50M floor)</div>
+        <div><span class="dot dot-early"></span> Early radar (below the floor, same public tests)</div>
+        <div><span class="dot dot-live"></span> Token already trades, kept apart</div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dname" hidden>
+  <button class="close" id="close" aria-label="Close detail">×</button>
+  <div id="drawerbody"></div>
+</aside>
+
+<footer class="pagefoot">
+  <span id="foot-source">Source: DefiLlama protocols API, sealed with the competition on 2026-11-14.</span>
+  <span>An implied value is this radar's claim, never a forecast: say a protocol records no token, never that it has none.</span>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
